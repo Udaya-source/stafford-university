@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stafford Agricultural and Mechanical University</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #0b3b5c;
+      --secondary: #f4a51c;
+      --light: #f7f7f7;
+      --dark: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 59, 92, 0.97);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      padding-bottom: 0.15rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      border-color: var(--secondary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b3b5c 0%, #102a43 45%, #1f2937 100%);
+      color: #fff;
+      padding: 4.5rem 1rem 4rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 3vw + 1rem, 3.2rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 32rem;
+      margin-bottom: 1.5rem;
+      color: #e5e7eb;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(249, 250, 251, 0.4);
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: 0.15s ease-in-out;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: #111827;
+    }
+
+    .btn-primary:hover {
+      background: #f59e0b;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: #e5e7eb;
+      color: #e5e7eb;
+    }
+
+    .btn-outline:hover {
+      background: rgba(249, 250, 251, 0.08);
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      color: #d1d5db;
+    }
+
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-stat {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .hero-stat span {
+      display: block;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.15rem;
+    }
+
+    .hero-stat strong {
+      font-size: 0.95rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      border-top: 1px solid rgba(55, 65, 81, 0.9);
+      padding-top: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1rem 3rem;
+    }
+
+    section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+      color: var(--primary);
+    }
+
+    .section-header p {
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--light);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      border: 1px solid #e5e7eb;
+    }
+
+    .about-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .about-card p {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .program-card {
+      border-radius: 0.75rem;
+      border: 1px solid #e5e7eb;
+      padding: 1.1rem;
+      background: #ffffff;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .program-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+    }
+
+    .program-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      color: var(--primary);
+    }
+
+    .program-card span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+    }
+
+    .program-card p {
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+      color: #4b5563;
+    }
+
+    .admissions-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      margin-bottom: 1rem;
+      padding-left: 2.2rem;
+      position: relative;
+    }
+
+    .steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .steps h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.15rem;
+      color: var(--primary);
+    }
+
+    .steps p {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .admissions-card {
+      background: var(--light);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      border: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .admissions-card strong {
+      color: var(--primary);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    form {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.55rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--secondary);
+      outline-offset: 1px;
+      border-color: var(--secondary);
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-info strong {
+      color: var(--primary);
+    }
+
+    footer {
+      background: #0f172a;
+      color: #9ca3af;
+      padding: 1.5rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      color: #e5e7eb;
+    }
+
+    @media (max-width: 800px) {
+      .hero-inner,
+      .about-grid,
+      .admissions-layout,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+
+      nav ul {
+        display: none; /* simple mobile: hide nav links */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-mark">SAMU</div>
+        <div>
+          <div>Stafford Agricultural &amp; Mechanical</div>
+          <small style="font-size:0.7rem; opacity:0.8;">Founded 1896 • Jacksonville, FL</small>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Growing minds, cultivating futures.</h1>
+        <p>
+          Stafford Agricultural and Mechanical University blends hands-on learning, research, and community to prepare
+          leaders in agriculture, engineering, and the applied sciences.
+        </p>
+
+        <div class="hero-badges">
+          <span class="badge">Land‑grant tradition</span>
+          <span class="badge">Hands‑on research farms</span>
+          <span class="badge">Industry‑ready engineering labs</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#admissions" class="btn btn-primary">Apply Now</a>
+          <a href="#programs" class="btn btn-outline">Explore Programs</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h2>Fall 2026 Admissions Snapshot</h2>
+        <p>Join a tight‑knit campus with big opportunities in agriculture, technology, and sustainability.</p>
+
+        <div class="hero-stat-grid">
+          <div class="hero-stat">
+            <span>Undergraduate majors</span>
+            <strong>35+ programs</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Student‑faculty ratio</span>
+            <strong>14 : 1</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Experiential learning</span>
+            <strong>90% with internships</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Campus size</span>
+            <strong>1,800+ acres</strong>
+          </div>
+        </div>
+
+        <div class="hero-tagline">
+          “Rooted in the soil, driven by innovation.”
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-header">
+        <h2>About Stafford A&amp;M</h2>
+        <p>
+          A public institution dedicated to agricultural excellence, mechanical innovation, and community impact.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <p>
+            Since its founding in 1896, Stafford Agricultural and Mechanical University has empowered students to solve
+            real‑world problems—from sustainable food systems to smart infrastructure. Our campus combines modern labs,
+            working farms, and collaborative learning spaces to support discovery at every level.
+          </p>
+          <p style="margin-top:0.75rem;">
+            Students work side‑by‑side with faculty on research, field projects, and industry partnerships that make a
+            difference in Florida and beyond.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>Fast facts</h3>
+          <p>What makes Stafford A&amp;M unique:</p>
+          <div class="pill-list">
+            <span class="pill">Applied research farms</span>
+            <span class="pill">Mechanical &amp; civil engineering</span>
+            <span class="pill">Environmental science</span>
+            <span class="pill">Agri‑business &amp; economics</span>
+            <span class="pill">Co‑ops &amp; internships</span>
+            <span class="pill">Small‑town community feel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section id="programs">
+      <div class="section-header">
+        <h2>Academic programs</h2>
+        <p>Explore our signature areas of study across agriculture, engineering, and the sciences.</p>
+      </div>
+
+      <div class="program-grid">
+        <article class="program-card">
+          <span>College of Agriculture</span>
+          <h3>B.S. in Sustainable Agriculture</h3>
+          <p>
+            Focus on crop science, soil health, and precision agriculture with extensive field‑based learning on our
+            teaching farms.
+          </p>
+        </article>
+
+        <article class="program-card">
+          <span>College of Engineering</span>
+          <h3>B.S. in Mechanical Engineering</h3>
+          <p>
+            Design, build, and test mechanical systems with access to fabrication labs, robotics projects, and industry
+            partnerships.
+          </p>
+        </article>
+
+        <article class="program-card">
+          <span>College of Science</span>
+          <h3>B.S. in Environmental Science</h3>
+          <p>
+            Study ecosystems, climate resilience, and conservation while working on real‑world projects across Florida’s
+            diverse environments.
+          </p>
+        </article>
+
+        <article class="program-card">
+          <span>College of Business</span>
+          <h3>B.B.A. in Agribusiness Management</h3>
+          <p>
+            Combine business fundamentals with agricultural expertise to lead farms, food companies, and rural
+            enterprises.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section id="admissions">
+      <div class="section-header">
+        <h2>Admissions &amp; financial aid</h2>
+        <p>Take the next step toward joining the Stafford A&amp;M community.</p>
+      </div>
+
+      <div class="admissions-layout">
+        <div>
+          <ul class="steps">
+            <li>
+              <h3>1. Submit your application</h3>
+              <p>
+                Complete the online application and submit your high school or college transcripts. We recommend
+                applying by the priority deadline for scholarship consideration.
+              </p>
+            </li>
+            <li>
+              <h3>2. Share your story</h3>
+              <p>
+                Upload a short personal statement describing your interests in agriculture, engineering, or the applied
+                sciences, and how you hope to make an impact.
+              </p>
+            </li>
+            <li>
+              <h3>3. Explore aid &amp; scholarships</h3>
+              <p>
+                File the FAFSA and review Stafford A&amp;M scholarships, including awards for rural leadership,
+                first‑generation students, and STEM excellence.
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="admissions-card">
+          <p><strong>Key dates (example):</strong></p>
+          <p>Priority application deadline: December 1</p>
+          <p>Regular decision deadline: March 1</p>
+          <p>FAFSA priority date: January 15</p>
+          <br />
+          <p><strong>Contact admissions:</strong></p>
+          <p>Email: admissions@samu.edu</p>
+          <p>Phone: (555) 123‑4567</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <h2>Contact us</h2>
+        <p>Have questions? Reach out to learn more about Stafford Agricultural and Mechanical University.</p>
+      </div>
+
+      <div class="contact-grid">
+        <form>
+          <div>
+            <label for="name">Full name</label>
+            <input id="name" type="text" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="email">Email address</label>
+            <input id="email" type="email" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="interest">Area of interest</label>
+            <select id="interest">
+              <option value="">Select an option</option>
+              <option>Agriculture</option>
+              <option>Engineering</option>
+              <option>Environmental Science</option>
+              <option>Agribusiness</option>
+              <option>Other / Not sure yet</option>
+            </select>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Ask us anything about programs, campus life, or admissions."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+        </form>
+
+        <div class="contact-info">
+          <p><strong>Campus address</strong></p>
+          <p>Stafford Agricultural and Mechanical University</p>
+          <p>123 Greenfield Way</p>
+          <p>Jacksonville, FL 32201</p>
+          <br />
+          <p><strong>General inquiries</strong></p>
+          <p>Email: info@samu.edu</p>
+          <p>Phone: (555) 987‑6543</p>
+          <br />
+          <p><strong>Office hours</strong></p>
+          <p>Monday–Friday, 8:00 a.m. – 5:00 p.m. EST</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; <span id="year"></span> Stafford Agricultural and Mechanical University. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
